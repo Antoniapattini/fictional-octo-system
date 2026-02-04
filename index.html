@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Confirmação de Localização</title>
+</head>
+
+<body style="font-family: Arial; text-align:center; margin-top:80px;">
+
+<h2>Confirmar localização</h2>
+<p>Ao clicar no botão você autoriza o envio da sua localização.</p>
+
+<button onclick="getLocation()" style="padding:15px;font-size:16px;">
+Permitir localização
+</button>
+
+<p id="result"></p>
+
+<script>
+function getLocation() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(showPosition, showError);
+  } else {
+    document.getElementById("result").innerHTML = "Navegador não suporta localização.";
+  }
+}
+
+function showPosition(position) {
+  document.getElementById("result").innerHTML =
+  "Latitude: " + position.coords.latitude + "<br>" +
+  "Longitude: " + position.coords.longitude;
+}
+
+function showError(error) {
+  document.getElementById("result").innerHTML = "Permissão negada ou erro ao obter localização.";
+}
+</script>
+
+</body>
+</html>
